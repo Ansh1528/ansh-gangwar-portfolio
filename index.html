@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Ansh Gangwar | Data Analyst Portfolio</title>
+    <meta
+      name="description"
+      content="Explore Ansh Gangwar's Data Analyst portfolio featuring Python, SQL, Power BI, Excel, interactive dashboards, business intelligence projects, and data analytics experience."
+    />
+    <meta
+      name="keywords"
+      content="Ansh Gangwar, Data Analyst, Business Intelligence, Python, SQL, Power BI, Excel, DuckDB, FastAPI, MCA Student, Data Visualization Portfolio"
+    />
+    <meta name="author" content="Ansh Gangwar" />
+    <meta name="theme-color" content="#050816" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ansh Gangwar | Data Analyst Portfolio" />
+    <meta
+      property="og:description"
+      content="Explore Ansh Gangwar's Data Analyst portfolio featuring Python, SQL, Power BI, Excel, interactive dashboards, business intelligence projects, and data analytics experience."
+    />
+    <meta property="og:image" content="/favicon.svg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ansh Gangwar | Data Analyst Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Data Analyst and MCA student turning raw datasets into clear visualizations, interactive dashboards, and actionable business insights."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Person Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ansh Gangwar",
+        "jobTitle": "Data Analyst",
+        "description": "Results-driven Data Analyst and MCA student with hands-on internship experience in SQL, Python, Excel, and Power BI.",
+        "email": "mailto:gangwaransh88@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressCountry": "India"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Dev Bhoomi Uttarakhand University, Dehradun"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "KCMT, Bareilly"
+          }
+        ],
+        "sameAs": [
+          "https://github.com/Ansh1528",
+          "https://www.linkedin.com/in/anshgangwar1402/"
+        ],
+        "knowsAbout": [
+          "Data Analysis",
+          "Python",
+          "SQL",
+          "Power BI",
+          "Microsoft Excel",
+          "Business Intelligence",
+          "Exploratory Data Analysis",
+          "DuckDB"
+        ]
+      }
+    </script>
+
+    <!-- Prevent theme flicker prior to React hydration -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ag-portfolio-theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+          } else {
+            root.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-sky-400/30 selection:text-sky-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

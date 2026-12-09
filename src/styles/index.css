@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #050816;
+  --color-navy: #0b1120;
+  --color-accent-sky: #38bdf8;
+  --color-accent-violet: #8b5cf6;
+  --color-accent-cyan: #22d3ee;
+}
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.84);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-accent: rgba(56, 189, 248, 0.35);
+  --grid-color: rgba(15, 23, 42, 0.045);
+  --glow-sky: rgba(56, 189, 248, 0.14);
+  --glow-violet: rgba(139, 92, 246, 0.12);
+}
+
+.dark {
+  --bg-primary: #050816;
+  --bg-secondary: #0b1120;
+  --bg-elevated: rgba(11, 17, 32, 0.72);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-accent: rgba(56, 189, 248, 0.35);
+  --grid-color: rgba(56, 189, 248, 0.055);
+  --glow-sky: rgba(56, 189, 248, 0.16);
+  --glow-violet: rgba(139, 92, 246, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  transition: background-color 280ms ease, color 280ms ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Subtle Coordinate Analytics Grid */
+.bg-data-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glassmorphism Surfaces */
+.glass-surface {
+  background: var(--bg-elevated);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+}
+
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.015) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+}
+
+html:not(.dark) .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(241, 245, 249, 0.86) 100%
+  );
+  box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+}
+
+.dark .glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(15, 23, 42, 0.78) 0%,
+    rgba(11, 17, 32, 0.62) 100%
+  );
+  box-shadow: 0 16px 40px -16px rgba(2, 6, 23, 0.75);
+}
+
+/* Subtle Gradient Text Animation */
+.text-gradient-analytics {
+  background: linear-gradient(120deg, #38bdf8 0%, #22d3ee 45%, #8b5cf6 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 7s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Subtle Ambient Mesh */
+.ambient-mesh {
+  background:
+    radial-gradient(680px circle at 12% 16%, var(--glow-sky), transparent 60%),
+    radial-gradient(620px circle at 88% 22%, var(--glow-violet), transparent 60%),
+    radial-gradient(540px circle at 50% 88%, rgba(34, 211, 238, 0.08), transparent 65%);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.55);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .text-gradient-analytics {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
